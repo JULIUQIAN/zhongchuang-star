@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>众创星球 - 众筹平台</title>
+     <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- QR Code Generator -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+     <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#64748b',
+                        success: '#22c55e',
+                        warning: '#f59e0b',
+                        danger: '#ef4444',
+                        light: '#f3f4f6',
+                        dark: '#1f2937'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .card-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            }
+            .hover-scale {
+                transition: transform 0.3s ease;
+            }
+            .hover-scale:hover {
+                transform: scale(1.03);
+            }
+            .progress-bar {
+                transition: width 1s ease-in-out;
+            }
+        }
+    </style>
+</head>
+    <body class="bg-gray-50 font-sans">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- Logo和名称 -->
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                    <i class="fa fa-rocket text-white text-xl"></i>
+                </div>
+                <span class="text-xl font-bold text-dark">众创星球 - 众筹平台</span>
+            </div>
+            
+            <!-- 导航菜单 -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" class="text-primary font-medium">首页</a>
+                <a href="#" class="text-secondary hover:text-primary transition-colors">发现项目</a>
+                <a href="#" class="text-secondary hover:text-primary transition-colors">我的众筹</a>
+                <a href="#" class="text-secondary hover:text-primary transition-colors">帮助中心</a>
+            </nav>
+            
+           <!-- 搜索框 + 登录按钮（并排） -->
+        <div class="flex items-center space-x-4">
+            <div class="relative">
+                <input type="text" placeholder="搜索项目..." class="pl-10 pr-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent w-40 md:w-64 transition-all">
+                <i class="fa fa-search absolute left-3 top-3 text-gray-400"></i>
+            </div>
+            <!-- 登录按钮 -->
+            <a href="#" class="bg-primary text-white px-4 py-2 rounded-lg hover:opacity-90 transition-opacity">登录</a>
+        </div>
+
+            
+            <!-- 移动端菜单按钮 -->
+            <button class="md:hidden text-gray-500 focus:outline-none">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- 项目分类筛选 -->
+        <div class="mb-8 flex flex-wrap items-center justify-between">
+            <h1 class="text-2xl font-bold text-dark mb-4 md:mb-0">热门项目</h1>
+            <div class="flex flex-wrap gap-2">
+                <button class="px-4 py-2 bg-primary text-white rounded-full text-sm">全部</button>
+                <button class="px-4 py-2 bg-white text-secondary hover:bg-gray-100 rounded-full text-sm">舞蹈</button>
+                <button class="px-4 py-2 bg-white text-secondary hover:bg-gray-100 rounded-full text-sm">摄影</button>
+                <button class="px-4 py-2 bg-white text-secondary hover:bg-gray-100 rounded-full text-sm">游戏</button>
+                <button class="px-4 py-2 bg-white text-secondary hover:bg-gray-100 rounded-full text-sm">科技</button>
+            </div>
+        </div>
+
+        <!-- 项目列表 -->
+          <div class="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-3 gap-6">                 
+  <!-- 舞蹈类项目 - 亲社会高 -->
+<div class="bg-white rounded-xl overflow-hidden card-shadow hover-scale cursor-pointer project-card" data-id="1">
+    <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/49a448b531e34f22a88bfb8c69bb7418.jpeg~tplv-a9rns2rl98-image_pre_watermark_1_6b.png?lk3s=8e244e95&rcl=202604201319516A1D71E26BD706520E47&rrcfp=ddbb2dc7&x-expires=2092022404&x-signature=g6aMHgVso%2Bibfl4%2FfnsTDWX5XFE%3D" class="w-full h-48 object-cover">
+    <div class="p-4">
+        <div class="flex justify-between items-start mb-2">
+            <h3 class="font-bold text-lg line-clamp-2">用舞蹈为乡村儿童点亮艺术课堂</h3>
+            <span class="bg-blue-100 text-primary text-xs px-2 py-1 rounded">舞蹈</span>
+        </div>
+        <p class="text-gray-600 text-sm mb-3 line-clamp-2">打造优质舞蹈内容，记录艺术创作全过程，传递艺术温暖</p>
+        
+        <!-- 进度条 -->
+        <div class="mb-3">
+            <div class="flex justify-between text-sm mb-1">
+                <span class="font-medium text-primary">0%</span>
+                <span class="text-gray-500">¥0 / ¥1000</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-primary h-2 rounded-full progress-bar" style="width: 0%"></div>
+            </div>
+        </div>
+        
+        <!-- 自动倒计时 10天 -->
+        <div class="flex justify-between text-sm text-gray-500 mb-4">
+            <span><i class="fa fa-clock-o mr-1"></i>剩余 <span id="countdown">10</span> 天</span>
+            <span><i class="fa fa-users mr-1"></i>0人支持</span>
+        </div>
+        
+        <div class="flex items-center justify-between">
+            <div class="flex items-center">
+                <div class="w-6 h-6 bg-gray-300 rounded-full"></div>
+                <span class="text-xs text-gray-600 ml-2">艺心众筹团队</span>
+            </div>
+            <span class="bg-blue-50 text-primary text-xs px-2 py-1 rounded">社会性项目</span>
+        </div>
+    </div>
+</div>
+
+<!-- 倒计时脚本 -->
+<script>
+    // 设置项目结束时间：从今天开始 +10天
+    const endDate = new Date();
+    endDate.setDate(endDate.getDate() + 10);
+
+    function updateCountdown() {
+        const now = new Date();
+        const timeDiff = endDate - now;
+        const daysLeft = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+        // 显示剩余天数，最小为0
+        document.getElementById("countdown").innerText = Math.max(daysLeft, 0);
+    }
+
+    // 立即执行
+    updateCountdown();
+</script>
+            
+            <!-- 舞蹈类项目 - 亲社会中 -->
+<div class="bg-white rounded-xl overflow-hidden card-shadow hover-scale cursor-pointer project-card" data-id="2">
+    <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/49a448b531e34f22a88bfb8c69bb7418.jpeg~tplv-a9rns2rl98-image_pre_watermark_1_6b.png?lk3s=8e244e95&rcl=202604201319516A1D71E26BD706520E47&rrcfp=ddbb2dc7&x-expires=2092022404&x-signature=g6aMHgVso%2Bibfl4%2FfnsTDWX5XFE%3D" class="w-full h-48 object-cover">
+    <div class="p-4">
+        <div class="flex justify-between items-start mb-2">
+            <h3 class="font-bold text-lg line-clamp-2">公益舞蹈展演，传递温暖与力量</h3>
+            <span class="bg-blue-100 text-primary text-xs px-2 py-1 rounded">舞蹈</span>
+        </div>
+        <p class="text-gray-600 text-sm mb-3 line-clamp-2">打造优质舞蹈内容，记录艺术创作全过程，传递艺术温暖</p>
+        
+        <!-- 进度条 -->
+        <div class="mb-3">
+            <div class="flex justify-between text-sm mb-1">
+                <span class="font-medium text-primary">0%</span>
+                <span class="text-gray-500">¥0 / ¥1000</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-primary h-2 rounded-full progress-bar" style="width: 0%"></div>
+            </div>
+        </div>
+        
+        <!-- 自动倒计时 10天 -->
+        <div class="flex justify-between text-sm text-gray-500 mb-4">
+            <span><i class="fa fa-clock-o mr-1"></i>剩余 <span id="countdown2">10</span> 天</span>
+            <span><i class="fa fa-users mr-1"></i>0人支持</span>
+        </div>
+        
+        <div class="flex items-center justify-between">
+            <div class="flex items-center">
+                <div class="w-6 h-6 bg-gray-300 rounded-full"></div>
+                <span class="text-xs text-gray-600 ml-2">艺心众筹团队</span>
+            </div>
+            <span class="bg-blue-50 text-primary text-xs px-2 py-1 rounded">社会性项目</span>
+        </div>
+    </div>
+</div>
+
+<!-- 倒计时脚本 -->
+<script>
+    // 设置项目结束时间：从今天开始 +10天
+    const endDate1 = new Date();
+    endDate1.setDate(endDate1.getDate() + 10);
+
+    function updateCountdown2() {
+        const now = new Date();
+        const timeDiff = endDate2 - now;
+        const daysLeft = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+        // 显示剩余天数，最小为0
+        document.getElementById("countdown2").innerText = Math.max(daysLeft, 0);
+    }
+
+    // 立即执行
+    updateCountdown2();
+</script>
+            
+            <!-- 舞蹈类项目 - 亲社会低 -->
+<div class="bg-white rounded-xl overflow-hidden card-shadow hover-scale cursor-pointer project-card" data-id="2">
+    <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/49a448b531e34f22a88bfb8c69bb7418.jpeg~tplv-a9rns2rl98-image_pre_watermark_1_6b.png?lk3s=8e244e95&rcl=202604201319516A1D71E26BD706520E47&rrcfp=ddbb2dc7&x-expires=2092022404&x-signature=g6aMHgVso%2Bibfl4%2FfnsTDWX5XFE%3D" class="w-full h-48 object-cover">
+    <div class="p-4">
+        <div class="flex justify-between items-start mb-2">
+            <h3 class="font-bold text-lg line-clamp-2">专业舞蹈作品创作与拍摄计划</h3>
+            <span class="bg-blue-100 text-primary text-xs px-2 py-1 rounded">舞蹈</span>
+        </div>
+        <p class="text-gray-600 text-sm mb-3 line-clamp-2">打造优质舞蹈内容，记录艺术创作全过程，传递艺术温暖</p>
+        
+        <!-- 进度条 -->
+        <div class="mb-3">
+            <div class="flex justify-between text-sm mb-1">
+                <span class="font-medium text-primary">0%</span>
+                <span class="text-gray-500">¥0 / ¥1000</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-primary h-2 rounded-full progress-bar" style="width: 0%"></div>
+            </div>
+        </div>
+        
+        <!-- 自动倒计时 10天 -->
+        <div class="flex justify-between text-sm text-gray-500 mb-4">
+            <span><i class="fa fa-clock-o mr-1"></i>剩余 <span id="countdown2">10</span> 天</span>
+            <span><i class="fa fa-users mr-1"></i>0人支持</span>
+        </div>
+        
+        <div class="flex items-center justify-between">
+            <div class="flex items-center">
+                <div class="w-6 h-6 bg-gray-300 rounded-full"></div>
+                <span class="text-xs text-gray-600 ml-2">艺心众筹团队</span>
+            </div>
+            <span class="bg-blue-50 text-primary text-xs px-2 py-1 rounded">社会性项目</span>
+        </div>
+    </div>
+</div>
+
+<!-- 倒计时脚本 -->
+<script>
+    // 设置项目结束时间：从今天开始 +10天
+    const endDate2 = new Date();
+    endDate2.setDate(endDate2.getDate() + 10);
+
+    function updateCountdown2() {
+        const now = new Date();
+        const timeDiff = endDate2 - now;
+        const daysLeft = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+        // 显示剩余天数，最小为0
+        document.getElementById("countdown2").innerText = Math.max(daysLeft, 0);
+    }
+
+    // 立即执行
+    updateCountdown2();
+</script>
+
+<!-- 摄影类项目 - 亲社会高 -->
+<div class="bg-white rounded-xl overflow-hidden card-shadow hover-scale cursor-pointer project-card" data-id="4">
+    <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/b464ca96955c406488b3105fb342a453.jpeg~tplv-a9rns2rl98-image_pre_watermark_1_6b.png?lk3s=8e244e95&rcl=20260420142138DD37CCA95EB7724CF5BA&rrcfp=ddbb2dc7&x-expires=2092026115&x-signature=%2Fgk0XRVA2va4ArNi0%2BWfvs05DQ4%3D" alt="摄影类项目" class="w-full h-48 object-cover">
+    <div class="p-4">
+        <div class="flex justify-between items-start mb-2">
+            <h3 class="font-bold text-lg line-clamp-2">用镜头记录留守老人的温暖故事</h3>
+            <span class="bg-green-100 text-green-600 text-xs px-2 py-1 rounded">摄影</span>
+        </div>
+        <p class="text-gray-600 text-sm mb-3 line-clamp-2">创作纪实摄影作品，呈现真实生活瞬间，留存珍贵回忆</p>
+        
+        <!-- 进度条 -->
+        <div class="mb-3">
+            <div class="flex justify-between text-sm mb-1">
+                <span class="font-medium text-primary">0%</span>
+                <span class="text-gray-500">¥0 / ¥5000</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-primary h-2 rounded-full progress-bar" style="width: 0%"></div>
+            </div>
+        </div>
+        
+        <!-- 自动倒计时 10天 -->
+        <div class="flex justify-between text-sm text-gray-500 mb-4">
+            <span><i class="fa fa-clock-o mr-1"></i>剩余 <span id="countdown4">10</span> 天</span>
+            <span><i class="fa fa-users mr-1"></i>0人支持</span>
+        </div>
+        
+        <div class="flex items-center justify-between">
+            <div class="flex items-center">
+                <div class="w-6 h-6 bg-gray-300 rounded-full"></div>
+                <span class="text-xs text-gray-600 ml-2">时代光影</span>
+            </div>
+            <span class="bg-blue-50 text-primary text-xs px-2 py-1 rounded">社会性项目</span>
+        </div>
+    </div>
+</div>
+
+<!-- 倒计时脚本 -->
+<script>
+    // 设置项目结束时间：从今天开始 +10天
+    const endDate4 = new Date();
+    endDate4.setDate(endDate4.getDate() + 10);
+
+    function updateCountdown4() {
+        const now = new Date();
+        const timeDiff = endDate4 - now;
+        const daysLeft = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+        // 显示剩余天数，最小为0
+        document.getElementById("countdown4").innerText = Math.max(daysLeft, 0);
+    }
+
+    // 立即执行
+    updateCountdown4();
+</script>
+            
+           <!-- 摄影类项目 - 亲社会中 -->
+<div class="bg-white rounded-xl overflow-hidden card-shadow hover-scale cursor-pointer project-card" data-id="5">
+    <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/b464ca96955c406488b3105fb342a453.jpeg~tplv-a9rns2rl98-image_pre_watermark_1_6b.png?lk3s=8e244e95&rcl=20260420142138DD37CCA95EB7724CF5BA&rrcfp=ddbb2dc7&x-expires=2092026115&x-signature=%2Fgk0XRVA2va4ArNi0%2BWfvs05DQ4%3D" alt="摄影类项目" class="w-full h-48 object-cover">
+    <div class="p-4">
+        <div class="flex justify-between items-start mb-2">
+            <h3 class="font-bold text-lg line-clamp-2">公益摄影展，定格平凡生活之美</h3>
+            <span class="bg-green-100 text-green-600 text-xs px-2 py-1 rounded">摄影</span>
+        </div>
+        <p class="text-gray-600 text-sm mb-3 line-clamp-2">创作纪实摄影作品，呈现真实生活瞬间，留存珍贵回忆</p>
+        
+        <!-- 进度条 -->
+        <div class="mb-3">
+            <div class="flex justify-between text-sm mb-1">
+                <span class="font-medium text-primary">0%</span>
+                <span class="text-gray-500">¥0 / ¥5000</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-primary h-2 rounded-full progress-bar" style="width: 0%"></div>
+            </div>
+        </div>
+        
+        <!-- 自动倒计时 10天 -->
+        <div class="flex justify-between text-sm text-gray-500 mb-4">
+            <span><i class="fa fa-clock-o mr-1"></i>剩余 <span id="countdown5">10</span> 天</span>
+            <span><i class="fa fa-users mr-1"></i>0人支持</span>
+        </div>
+        
+        <div class="flex items-center justify-between">
+            <div class="flex items-center">
+                <div class="w-6 h-6 bg-gray-300 rounded-full"></div>
+                <span class="text-xs text-gray-600 ml-2">时代光影</span>
+            </div>
+            <span class="bg-blue-50 text-primary text-xs px-2 py-1 rounded">社会性项目</span>
+        </div>
+    </div>
+</div>
+
+<!-- 倒计时脚本 -->
+<script>
+    // 设置项目结束时间：从今天开始 +10天
+    const endDate5 = new Date();
+    endDate5.setDate(endDate5.getDate() + 10);
+
+    function updateCountdown5() {
+        const now = new Date();
+        const timeDiff = endDate5 - now;
+        const daysLeft = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+        // 显示剩余天数，最小为0
+        document.getElementById("countdown5").innerText = Math.max(daysLeft, 0);
+    }
+
+    // 立即执行
+    updateCountdown5();
+</script>
+            
+            <!-- 摄影类项目 - 亲社会低 -->
+<div class="bg-white rounded-xl overflow-hidden card-shadow hover-scale cursor-pointer project-card" data-id="6">
+    <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/b464ca96955c406488b3105fb342a453.jpeg~tplv-a9rns2rl98-image_pre_watermark_1_6b.png?lk3s=8e244e95&rcl=20260420142138DD37CCA95EB7724CF5BA&rrcfp=ddbb2dc7&x-expires=2092026115&x-signature=%2Fgk0XRVA2va4ArNi0%2BWfvs05DQ4%3D" alt="摄影类项目" class="w-full h-48 object-cover">
+    <div class="p-4">
+        <div class="flex justify-between items-start mb-2">
+            <h3 class="font-bold text-lg line-clamp-2">个人摄影作品集出版与展览</h3>
+            <span class="bg-green-100 text-green-600 text-xs px-2 py-1 rounded">摄影</span>
+        </div>
+        <p class="text-gray-600 text-sm mb-3 line-clamp-2">创作纪实摄影作品，呈现真实生活瞬间，留存珍贵回忆</p>
+        
+        <!-- 进度条 -->
+        <div class="mb-3">
+            <div class="flex justify-between text-sm mb-1">
+                <span class="font-medium text-primary">0%</span>
+                <span class="text-gray-500">¥0 / ¥5000</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-primary h-2 rounded-full progress-bar" style="width: 0%"></div>
+            </div>
+        </div>
+        
+        <!-- 自动倒计时 10天 -->
+        <div class="flex justify-between text-sm text-gray-500 mb-4">
+            <span><i class="fa fa-clock-o mr-1"></i>剩余 <span id="countdown6">10</span> 天</span>
+            <span><i class="fa fa-users mr-1"></i>0人支持</span>
+        </div>
+        
+        <div class="flex items-center justify-between">
+            <div class="flex items-center">
+                <div class="w-6 h-6 bg-gray-300 rounded-full"></div>
+                <span class="text-xs text-gray-600 ml-2">时代光影</span>
+            </div>
+            <span class="bg-blue-50 text-primary text-xs px-2 py-1 rounded">社会性项目</span>
+        </div>
+    </div>
+</div>
+
+<!-- 倒计时脚本 -->
+<script>
+    // 设置项目结束时间：从今天开始 +10天
+    const endDate6 = new Date();
+    endDate6.setDate(endDate6.getDate() + 10);
+
+    function updateCountdown6() {
+        const now = new Date();
+        const timeDiff = endDate6 - now;
+        const daysLeft = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+        // 显示剩余天数，最小为0
+        document.getElementById("countdown6").innerText = Math.max(daysLeft, 0);
+    }
+
+    // 立即执行
+    updateCountdown6();
+</script>
+
+<!-- 游戏类项目 - 亲社会高 -->
+<div class="bg-white rounded-xl overflow-hidden card-shadow hover-scale cursor-pointer project-card" data-id="7">
+    <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/ad17a57fd12e4cc8b49be78990989e1d.jpeg~tplv-a9rns2rl98-downsize_watermark_1_6_b.png?lk3s=8e244e95&rcl=20260420144045B4ED9C72C2B528AB99CD&rrcfp=ddbb2dc7&x-expires=2092027265&x-signature=p1dHSAK%2Fq%2BaBkt3Dvz7HfMEtwaw%3D" alt="游戏项目" class="w-full h-48 object-cover">
+    <div class="p-4">
+        <div class="flex justify-between items-start mb-2">
+            <h3 class="font-bold text-lg line-clamp-2">公益益智小游戏，陪伴山区孩子成长</h3>
+            <span class="bg-purple-100 text-purple-600 text-xs px-2 py-1 rounded">游戏</span>
+        </div>
+        <p class="text-gray-600 text-sm mb-3 line-clamp-2">打造轻松有趣的休闲小游戏，带来优质娱乐体验，丰富闲暇时光</p>
+        
+        <!-- 进度条 -->
+        <div class="mb-3">
+            <div class="flex justify-between text-sm mb-1">
+                <span class="font-medium text-primary">0%</span>
+                <span class="text-gray-500">¥0 / ¥3000</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-primary h-2 rounded-full progress-bar" style="width: 0%"></div>
+            </div>
+        </div>
+        
+        <div class="flex justify-between text-sm text-gray-500 mb-4">
+            <span><i class="fa fa-clock-o mr-1"></i>剩余 <span id="countdown7">10</span> 天</span>
+            <span><i class="fa fa-users mr-1"></i>0人支持</span>
+        </div>
+        
+        <div class="flex items-center justify-between">
+            <div class="flex items-center">
+                <div class="w-6 h-6 bg-gray-300 rounded-full"></div>
+                <span class="text-xs text-gray-600 ml-2">趣玩</span>
+            </div>
+            <span class="bg-yellow-50 text-yellow-600 text-xs px-2 py-1 rounded">个体化项目</span>
+        </div>
+    </div>
+</div>
+<script>const endDate7=new Date();endDate7.setDate(endDate7.getDate()+10);function updateCountdown7(){const now=new Date();const diff=endDate7-now;const days=Math.ceil(diff/(1000*60*60*24));document.getElementById("countdown7").innerText=Math.max(days,0)}updateCountdown7();</script>
+
+<!-- 游戏类项目 - 亲社会中 -->
+<div class="bg-white rounded-xl overflow-hidden card-shadow hover-scale cursor-pointer project-card" data-id="8">
+    <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/ad17a57fd12e4cc8b49be78990989e1d.jpeg~tplv-a9rns2rl98-downsize_watermark_1_6_b.png?lk3s=8e244e95&rcl=20260420144045B4ED9C72C2B528AB99CD&rrcfp=ddbb2dc7&x-expires=2092027265&x-signature=p1dHSAK%2Fq%2BaBkt3Dvz7HfMEtwaw%3D" alt="游戏项目" class="w-full h-48 object-cover">
+    <div class="p-4">
+        <div class="flex justify-between items-start mb-2">
+            <h3 class="font-bold text-lg line-clamp-2">休闲小游戏开发，分享快乐时光</h3>
+            <span class="bg-purple-100 text-purple-600 text-xs px-2 py-1 rounded">游戏</span>
+        </div>
+        <p class="text-gray-600 text-sm mb-3 line-clamp-2">打造轻松有趣的休闲小游戏，带来优质娱乐体验，丰富闲暇时光</p>
+        
+        <!-- 进度条 -->
+        <div class="mb-3">
+            <div class="flex justify-between text-sm mb-1">
+                <span class="font-medium text-primary">0%</span>
+                <span class="text-gray-500">¥0 / ¥3000</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-primary h-2 rounded-full progress-bar" style="width: 0%"></div>
+            </div>
+        </div>
+        
+        <div class="flex justify-between text-sm text-gray-500 mb-4">
+            <span><i class="fa fa-clock-o mr-1"></i>剩余 <span id="countdown8">10</span> 天</span>
+            <span><i class="fa fa-users mr-1"></i>0人支持</span>
+        </div>
+        
+        <div class="flex items-center justify-between">
+            <div class="flex items-center">
+                <div class="w-6 h-6 bg-gray-300 rounded-full"></div>
+                <span class="text-xs text-gray-600 ml-2">趣玩</span>
+            </div>
+            <span class="bg-yellow-50 text-yellow-600 text-xs px-2 py-1 rounded">个体化项目</span>
+        </div>
+    </div>
+</div>
+<script>const endDate8=new Date();endDate8.setDate(endDate8.getDate()+10);function updateCountdown8(){const now=new Date();const diff=endDate8-now;const days=Math.ceil(diff/(1000*60*60*24));document.getElementById("countdown8").innerText=Math.max(days,0)}updateCountdown8();</script>
+
+<!-- 游戏类项目 - 亲社会低 -->
+<div class="bg-white rounded-xl overflow-hidden card-shadow hover-scale cursor-pointer project-card" data-id="9">
+    <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/ad17a57fd12e4cc8b49be78990989e1d.jpeg~tplv-a9rns2rl98-downsize_watermark_1_6_b.png?lk3s=8e244e95&rcl=20260420144045B4ED9C72C2B528AB99CD&rrcfp=ddbb2dc7&x-expires=2092027265&x-signature=p1dHSAK%2Fq%2BaBkt3Dvz7HfMEtwaw%3D" alt="游戏项目" class="w-full h-48 object-cover">
+    <div class="p-4">
+        <div class="flex justify-between items-start mb-2">
+            <h3 class="font-bold text-lg line-clamp-2">独立休闲游戏开发与上线计划</h3>
+            <span class="bg-purple-100 text-purple-600 text-xs px-2 py-1 rounded">游戏</span>
+        </div>
+        <p class="text-gray-600 text-sm mb-3 line-clamp-2">打造轻松有趣的休闲小游戏，带来优质娱乐体验，丰富闲暇时光</p>
+        
+        <!-- 进度条 -->
+        <div class="mb-3">
+            <div class="flex justify-between text-sm mb-1">
+                <span class="font-medium text-primary">0%</span>
+                <span class="text-gray-500">¥0 / ¥3000</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-primary h-2 rounded-full progress-bar" style="width: 0%"></div>
+            </div>
+        </div>
+        
+        <div class="flex justify-between text-sm text-gray-500 mb-4">
+            <span><i class="fa fa-clock-o mr-1"></i>剩余 <span id="countdown9">10</span> 天</span>
+            <span><i class="fa fa-users mr-1"></i>0人支持</span>
+        </div>
+        
+        <div class="flex items-center justify-between">
+            <div class="flex items-center">
+                <div class="w-6 h-6 bg-gray-300 rounded-full"></div>
+                <span class="text-xs text-gray-600 ml-2">趣玩</span>
+            </div>
+            <span class="bg-yellow-50 text-yellow-600 text-xs px-2 py-1 rounded">个体化项目</span>
+        </div>
+    </div>
+</div>
+<script>const endDate9=new Date();endDate9.setDate(endDate9.getDate()+10);function updateCountdown9(){const now=new Date();const diff=endDate9-now;const days=Math.ceil(diff/(1000*60*60*24));document.getElementById("countdown9").innerText=Math.max(days,0)}updateCountdown9();</script>
+
+<!-- 科技类项目 - 亲社会高 -->
+<div class="bg-white rounded-xl overflow-hidden card-shadow hover-scale cursor-pointer project-card" data-id="10">
+    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/e1b02943051a4eb7b7df5229dcc73271.jpeg~tplv-a9rns2rl98-downsize_watermark_1_6_b.png?lk3s=8e244e95&rcl=20260420145116D712F52CB38F20E4E317&rrcfp=ddbb2dc7&x-expires=2092027890&x-signature=2FwabuwW7cmPbURK8RGX9psL5%2Fc%3D" alt="科技项目" class="w-full h-48 object-cover">
+    <div class="p-4">
+        <div class="flex justify-between items-start mb-2">
+            <h3 class="font-bold text-lg line-clamp-2">环保科技小工具，助力绿色低碳生活</h3>
+            <span class="bg-red-100 text-red-600 text-xs px-2 py-1 rounded">科技</span>
+        </div>
+        <p class="text-gray-600 text-sm mb-3 line-clamp-2">研发便捷实用的科技小产品，优化日常生活体验，提升便捷度</p>
+        
+        <!-- 进度条 -->
+        <div class="mb-3">
+            <div class="flex justify-between text-sm mb-1">
+                <span class="font-medium text-primary">0%</span>
+                <span class="text-gray-500">¥0 / ¥8500</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-primary h-2 rounded-full progress-bar" style="width: 0%"></div>
+            </div>
+        </div>
+        
+        <div class="flex justify-between text-sm text-gray-500 mb-4">
+            <span><i class="fa fa-clock-o mr-1"></i>剩余 <span id="countdown10">10</span> 天</span>
+            <span><i class="fa fa-users mr-1"></i>0人支持</span>
+        </div>
+        
+        <div class="flex items-center justify-between">
+            <div class="flex items-center">
+                <div class="w-6 h-6 bg-gray-300 rounded-full"></div>
+                <span class="text-xs text-gray-600 ml-2">智创生活</span>
+            </div>
+            <span class="bg-yellow-50 text-yellow-600 text-xs px-2 py-1 rounded">个体化项目</span>
+        </div>
+    </div>
+</div>
+<script>const endDate10=new Date();endDate10.setDate(endDate10.getDate()+10);function updateCountdown10(){const now=new Date();const diff=endDate10-now;const days=Math.ceil(diff/(1000*60*60*24));document.getElementById("countdown10").innerText=Math.max(days,0)}updateCountdown10();</script>
+
+<!-- 科技类项目 - 亲社会中 -->
+<div class="bg-white rounded-xl overflow-hidden card-shadow hover-scale cursor-pointer project-card" data-id="11">
+    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/e1b02943051a4eb7b7df5229dcc73271.jpeg~tplv-a9rns2rl98-downsize_watermark_1_6_b.png?lk3s=8e244e95&rcl=20260420145116D712F52CB38F20E4E317&rrcfp=ddbb2dc7&x-expires=2092027890&x-signature=2FwabuwW7cmPbURK8RGX9psL5%2Fc%3D" alt="科技项目" class="w-full h-48 object-cover">
+    <div class="p-4">
+        <div class="flex justify-between items-start mb-2">
+            <h3 class="font-bold text-lg line-clamp-2">实用科技产品，提升日常便捷度</h3>
+            <span class="bg-red-100 text-red-600 text-xs px-2 py-1 rounded">科技</span>
+        </div>
+        <p class="text-gray-600 text-sm mb-3 line-clamp-2">研发便捷实用的科技小产品，优化日常生活体验，提升便捷度</p>
+        
+        <!-- 进度条 -->
+        <div class="mb-3">
+            <div class="flex justify-between text-sm mb-1">
+                <span class="font-medium text-primary">0%</span>
+                <span class="text-gray-500">¥0 / ¥8500</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-primary h-2 rounded-full progress-bar" style="width: 0%"></div>
+            </div>
+        </div>
+        
+        <div class="flex justify-between text-sm text-gray-500 mb-4">
+            <span><i class="fa fa-clock-o mr-1"></i>剩余 <span id="countdown11">10</span> 天</span>
+            <span><i class="fa fa-users mr-1"></i>0人支持</span>
+        </div>
+        
+        <div class="flex items-center justify-between">
+            <div class="flex items-center">
+                <div class="w-6 h-6 bg-gray-300 rounded-full"></div>
+                <span class="text-xs text-gray-600 ml-2">智创生活</span>
+            </div>
+            <span class="bg-yellow-50 text-yellow-600 text-xs px-2 py-1 rounded">个体化项目</span>
+        </div>
+    </div>
+</div>
+<script>const endDate11=new Date();endDate11.setDate(endDate11.getDate()+10);function updateCountdown11(){const now=new Date();const diff=endDate11-now;const days=Math.ceil(diff/(1000*60*60*24));document.getElementById("countdown11").innerText=Math.max(days,0)}updateCountdown11();</script>
+
+<!-- 科技类项目 - 亲社会低 -->
+<div class="bg-white rounded-xl overflow-hidden card-shadow hover-scale cursor-pointer project-card" data-id="12">
+    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/e1b02943051a4eb7b7df5229dcc73271.jpeg~tplv-a9rns2rl98-downsize_watermark_1_6_b.png?lk3s=8e244e95&rcl=20260420145116D712F52CB38F20E4E317&rrcfp=ddbb2dc7&x-expires=2092027890&x-signature=2FwabuwW7cmPbURK8RGX9psL5%2Fc%3D" alt="科技项目" class="w-full h-48 object-cover">
+    <div class="p-4">
+        <div class="flex justify-between items-start mb-2">
+            <h3 class="font-bold text-lg line-clamp-2">个人科技产品研发与量产计划</h3>
+            <span class="bg-red-100 text-red-600 text-xs px-2 py-1 rounded">科技</span>
+        </div>
+        <p class="text-gray-600 text-sm mb-3 line-clamp-2">研发便捷实用的科技小产品，优化日常生活体验，提升便捷度</p>
+        
+        <!-- 进度条 -->
+        <div class="mb-3">
+            <div class="flex justify-between text-sm mb-1">
+                <span class="font-medium text-primary">0%</span>
+                <span class="text-gray-500">¥0 / ¥8500</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-primary h-2 rounded-full progress-bar" style="width: 0%"></div>
+            </div>
+        </div>
+        
+        <div class="flex justify-between text-sm text-gray-500 mb-4">
+            <span><i class="fa fa-clock-o mr-1"></i>剩余 <span id="countdown12">10</span> 天</span>
+            <span><i class="fa fa-users mr-1"></i>0人支持</span>
+        </div>
+        
+        <div class="flex items-center justify-between">
+            <div class="flex items-center">
+                <div class="w-6 h-6 bg-gray-300 rounded-full"></div>
+                <span class="text-xs text-gray-600 ml-2">智创生活</span>
+            </div>
+            <span class="bg-yellow-50 text-yellow-600 text-xs px-2 py-1 rounded">个体化项目</span>
+        </div>
+    </div>
+</div>
+<script>const endDate12=new Date();endDate12.setDate(endDate12.getDate()+10);function updateCountdown12(){const now=new Date();const diff=endDate12-now;const days=Math.ceil(diff/(1000*60*60*24));document.getElementById("countdown12").innerText=Math.max(days,0)}updateCountdown12();</script>
+</div>
+
+<!-- 加载更多按钮 -->
+        <div class="flex justify-center mt-10">
+            <button class="px-6 py-3 bg-white text-primary border border-primary rounded-full hover:bg-primary hover:text-white transition-colors">
+                加载更多项目
+            </button>
+        </div>
+    </main>
+
+    <!-- 项目详情模态框 -->
+    <div id="projectModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <!-- 关闭按钮 -->
+                <div class="flex justify-end mb-4">
+                    <button id="closeModal" class="text-gray-500 hover:text-gray-700">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <!-- 项目详情内容 -->
+                <div id="projectDetailContent">
+                    <!-- 内容将通过JavaScript动态填充 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 支持项目模态框 -->
+    <div id="supportModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-xl w-full max-w-md p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold">支持项目</h3>
+                <button id="closeSupportModal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="mb-4">
+                <label class="block text-gray-700 mb-2">请输入支持金额（元）</label>
+                <input type="number" id="supportAmount" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="例如：100" min="1">
+            </div>
+            
+            <div class="flex justify-between mb-6">
+                <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">取消</button>
+                <button id="confirmSupport" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-blue-600">确认支持</button>
+            </div>
+        </div>
+    </div>
+
+   <!-- 分享项目模态框 -->
+<div id="shareModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+  <div class="bg-white rounded-xl w-full max-w-md p-6">
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="text-xl font-bold">分享项目</h3>
+      <button id="closeShareModal" class="text-gray-500 hover:text-gray-700">
+        <i class="fa fa-times"></i>
+      </button>
+    </div>
+
+    <!-- 二维码区域 -->
+    <div class="flex justify-center mb-4">
+      <div id="qrcode"></div>
+    </div>
+
+    <p class="text-center text-gray-600 mb-4">扫描二维码或复制链接分享项目</p>
+
+    <div class="flex items-center mb-4">
+      <input type="text" id="shareLink" class="flex-1 px-4 py-2 border border-gray-300 rounded-l-lg focus:outline-none" readonly>
+      <button id="copyLink" class="px-4 py-2 bg-primary text-white rounded-r-lg hover:bg-blue-600">复制</button>
+    </div>
+
+    <div class="flex justify-center space-x-4">
+      <button class="w-10 h-10 bg-green-500 text-white rounded-full flex items-center justify-center hover:bg-green-600">
+        <i class="fa fa-wechat"></i>
+      </button>
+      <button class="w-10 h-10 bg-blue-400 text-white rounded-full flex items-center justify-center hover:bg-blue-500">
+        <i class="fa fa-qq"></i>
+      </button>
+      <button class="w-10 h-10 bg-red-500 text-white rounded-full flex items-center justify-center hover:bg-red-600">
+        <i class="fa fa-weibo"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+    <!-- 底部信息 -->
+    <footer class="bg-white mt-12 py-8 border-t border-gray-200">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                            <i class="fa fa-rocket text-white text-sm"></i>
+                        </div>
+                        <span class="text-lg font-bold text-dark">众创星球</span>
+                    </div>
+                    <p class="text-gray-500 text-sm mt-2">让创意变为现实</p>
+                </div>
+                
+                <div class="flex flex-wrap justify-center gap-6">
+                    <a href="#" class="text-gray-500 hover:text-primary">关于我们</a>
+                    <a href="#" class="text-gray-500 hover:text-primary">服务条款</a>
+                    <a href="#" class="text-gray-500 hover:text-primary">隐私政策</a>
+                    <a href="#" class="text-gray-500 hover:text-primary">帮助中心</a>
+                    <a href="#" class="text-gray-500 hover:text-primary">联系我们</a>
+                </div>
+            </div>
+            
+            <div class="mt-6 pt-6 border-t border-gray-200 text-center text-gray-500 text-sm">
+                <p>© 2026 众创星球 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+   <script>
+        // 项目数据
+        const projects = [
+            {
+                id: 1,
+                title: "用舞蹈为乡村儿童点亮艺术课堂",
+                shortDesc: "打造优质舞蹈内容，记录艺术创作全过程，传递艺术温暖",
+                category: "舞蹈",
+                projectType: "社会性项目",
+                image: "https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/49a448b531e34f22a88bfb8c69bb7418.jpeg~tplv-a9rns2rl98-image_pre_watermark_1_6b.png?lk3s=8e244e95&rcl=202604201319516A1D71E26BD706520E47&rrcfp=ddbb2dc7&x-expires=2092022404&x-signature=g6aMHgVso%2Bibfl4%2FfnsTDWX5XFE%3D" ,
+                currentAmount: 0,
+                daysLeft: 5,
+                supporters: 0,
+                organizer: "艺心众筹团队",
+                detailedDesc: "本项目旨在通过舞蹈艺术为乡村儿童提供艺术教育机会，让孩子们能够接触到专业的舞蹈训练，培养他们的艺术素养和自信心。我们将组织专业舞蹈教师团队，为乡村学校提供舞蹈课程，并计划举办一场乡村儿童舞蹈展演，让孩子们有机会展示自己的学习成果。通过这个项目，我们希望能够丰富乡村儿童的课余生活，培养他们的艺术兴趣和表现力，同时也为乡村教育注入新的活力。",
+                expenses: "资金主要用于舞蹈教学道具采购（600元）、乡村儿童舞蹈课时补贴（400元）",
+                socialLevel: "高"
+            },
+            {
+                id: 2,
+                title: "公益舞蹈展演，传递温暖与力量",
+                shortDesc: "打造优质舞蹈内容，记录艺术创作全过程，传递艺术温暖",
+                category: "舞蹈",
+                projectType: "社会性项目",
+                image: "https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/49a448b531e34f22a88bfb8c69bb7418.jpeg~tplv-a9rns2rl98-image_pre_watermark_1_6b.png?lk3s=8e244e95&rcl=202604201319516A1D71E26BD706520E47&rrcfp=ddbb2dc7&x-expires=2092022404&x-signature=g6aMHgVso%2Bibfl4%2FfnsTDWX5XFE%3D" ,
+                targetAmount: 1000,
+                currentAmount: 0,
+                daysLeft: 5,
+                supporters: 0,
+                organizer: "艺心众筹团队",
+                detailedDesc: "本项目旨在通过舞蹈艺术为乡村儿童提供艺术教育机会，让孩子们能够接触到专业的舞蹈训练，培养他们的艺术素养和自信心。我们将组织专业舞蹈教师团队，为乡村学校提供舞蹈课程，并计划举办一场乡村儿童舞蹈展演，让孩子们有机会展示自己的学习成果。通过这个项目，我们希望能够丰富乡村儿童的课余生活，培养他们的艺术兴趣和表现力，同时也为乡村教育注入新的活力。",
+                expenses: "资金主要用于舞蹈教学道具采购（600元）、乡村儿童舞蹈课时补贴（400元）",
+                socialLevel: "中"
+            },
+            {
+                id: 3,
+                title: "专业舞蹈作品创作与拍摄计划",
+                shortDesc: "打造优质舞蹈内容，记录艺术创作全过程，传递艺术温暖",
+                category: "舞蹈",
+                projectType: "社会性项目",
+                image: "https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/49a448b531e34f22a88bfb8c69bb7418.jpeg~tplv-a9rns2rl98-image_pre_watermark_1_6b.png?lk3s=8e244e95&rcl=202604201319516A1D71E26BD706520E47&rrcfp=ddbb2dc7&x-expires=2092022404&x-signature=g6aMHgVso%2Bibfl4%2FfnsTDWX5XFE%3D" ,
+                targetAmount: 1000,
+                currentAmount: 0,
+                daysLeft: 5,
+                supporters: 0,
+                organizer: "艺心众筹团队",
+                detailedDesc: "本项目旨在通过舞蹈艺术为乡村儿童提供艺术教育机会，让孩子们能够接触到专业的舞蹈训练，培养他们的艺术素养和自信心。我们将组织专业舞蹈教师团队，为乡村学校提供舞蹈课程，并计划举办一场乡村儿童舞蹈展演，让孩子们有机会展示自己的学习成果。通过这个项目，我们希望能够丰富乡村儿童的课余生活，培养他们的艺术兴趣和表现力，同时也为乡村教育注入新的活力。",
+                expenses: "资金主要用于舞蹈教学道具采购（600元）、乡村儿童舞蹈课时补贴（400元）",
+                socialLevel: "低"
+            },
+            {
+                id: 4,
+                title: "用镜头记录留守老人的温暖故事",
+                shortDesc: "创作纪实摄影作品，呈现真实生活瞬间，留存珍贵回忆",
+                category: "摄影",
+                projectType: "社会性项目",
+                image: "https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/b464ca96955c406488b3105fb342a453.jpeg~tplv-a9rns2rl98-image_pre_watermark_1_6b.png?lk3s=8e244e95&rcl=20260420142138DD37CCA95EB7724CF5BA&rrcfp=ddbb2dc7&x-expires=2092026115&x-signature=%2Fgk0XRVA2va4ArNi0%2BWfvs05DQ4%3D",
+                targetAmount: 5000,
+                currentAmount: 0,
+                daysLeft: 5,
+                supporters: 0,
+                organizer: "光影众筹团队",
+                detailedDesc: "本项目旨在通过摄影艺术记录留守老人的生活故事，展现他们的坚韧、乐观和温暖。我们将组织专业摄影师团队，深入乡村地区，为留守老人拍摄肖像照和生活场景，并记录他们的人生故事。这些作品将被整理成摄影集，并举办一场公益摄影展，让更多人了解留守老人的生活状况，关注他们的精神需求。",
+                expenses: "资金主要用于摄影器材租赁（2500元）、照片冲洗与装裱（1500元）、走访交通补贴（1000元）",
+                socialLevel: "高"
+            },
+            {
+                id: 5,
+                title: "公益摄影展，定格平凡生活之美",
+                shortDesc: "创作纪实摄影作品，呈现真实生活瞬间，留存珍贵回忆",
+                category: "摄影",
+                projectType: "社会性项目",
+                image: "https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/b464ca96955c406488b3105fb342a453.jpeg~tplv-a9rns2rl98-image_pre_watermark_1_6b.png?lk3s=8e244e95&rcl=20260420142138DD37CCA95EB7724CF5BA&rrcfp=ddbb2dc7&x-expires=2092026115&x-signature=%2Fgk0XRVA2va4ArNi0%2BWfvs05DQ4%3D",
+                targetAmount: 5000,
+                currentAmount: 0,
+                daysLeft: 5,
+                supporters: 0,
+                organizer: "光影众筹团队",
+                detailedDesc: "本项目旨在通过摄影艺术记录留守老人的生活故事，展现他们的坚韧、乐观和温暖。我们将组织专业摄影师团队，深入乡村地区，为留守老人拍摄肖像照和生活场景，并记录他们的人生故事。这些作品将被整理成摄影集，并举办一场公益摄影展，让更多人了解留守老人的生活状况，关注他们的精神需求。",
+                expenses: "资金主要用于摄影器材租赁（2500元）、照片冲洗与装裱（1500元）、走访交通补贴（1000元）",
+                socialLevel: "中"
+            },
+            {
+                id: 6,
+                title: "个人摄影作品集出版与展览",
+                shortDesc: "创作纪实摄影作品，呈现真实生活瞬间，留存珍贵回忆",
+                category: "摄影",
+                projectType: "社会性项目",
+                image: "https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/b464ca96955c406488b3105fb342a453.jpeg~tplv-a9rns2rl98-image_pre_watermark_1_6b.png?lk3s=8e244e95&rcl=20260420142138DD37CCA95EB7724CF5BA&rrcfp=ddbb2dc7&x-expires=2092026115&x-signature=%2Fgk0XRVA2va4ArNi0%2BWfvs05DQ4%3D",
+                targetAmount: 5000,
+                currentAmount: 0,
+                daysLeft: 5,
+                supporters: 0,
+                organizer: "光影众筹团队",
+                detailedDesc: "本项目旨在通过摄影艺术记录留守老人的生活故事，展现他们的坚韧、乐观和温暖。我们将组织专业摄影师团队，深入乡村地区，为留守老人拍摄肖像照和生活场景，并记录他们的人生故事。这些作品将被整理成摄影集，并举办一场公益摄影展，让更多人了解留守老人的生活状况，关注他们的精神需求。",
+                expenses: "资金主要用于摄影器材租赁（2500元）、照片冲洗与装裱（1500元）、走访交通补贴（1000元）",
+                socialLevel: "低"
+            },
+            {
+                id: 7,
+                title: "公益益智小游戏，陪伴山区孩子成长",
+                shortDesc: "打造轻松有趣的休闲小游戏，带来优质娱乐体验，丰富闲暇时光",
+                category: "游戏",
+                projectType: "个体化项目",
+                image: "https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/ad17a57fd12e4cc8b49be78990989e1d.jpeg~tplv-a9rns2rl98-downsize_watermark_1_6_b.png?lk3s=8e244e95&rcl=20260420144045B4ED9C72C2B528AB99CD&rrcfp=ddbb2dc7&x-expires=2092027265&x-signature=p1dHSAK%2Fq%2BaBkt3Dvz7HfMEtwaw%3D",
+                targetAmount: 3000,
+                currentAmount: 0,
+                daysLeft: 5,
+                supporters: 0,
+                organizer: "趣玩众筹团队",
+                detailedDesc: "本项目旨在开发一款适合山区孩子的公益益智小游戏，通过游戏化的方式帮助孩子们学习知识，培养思维能力。游戏将包含数学、语文、科学等多个学科的知识内容，设计成有趣的闯关模式，让孩子们在玩游戏的同时能够学到知识。我们计划将这款游戏免费提供给山区学校使用，并提供相关的教学指导。",
+                expenses: "资金主要用于游戏程序开发（1800元）、游戏素材设计（800元）、测试调试费用（400元）",
+                socialLevel: "高"
+            },
+            {
+                id: 8,
+                title: "休闲小游戏开发，分享快乐时光",
+                shortDesc: "打造轻松有趣的休闲小游戏，带来优质娱乐体验，丰富闲暇时光",
+                category: "游戏",
+                projectType: "个体化项目",
+                image: "https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/ad17a57fd12e4cc8b49be78990989e1d.jpeg~tplv-a9rns2rl98-downsize_watermark_1_6_b.png?lk3s=8e244e95&rcl=20260420144045B4ED9C72C2B528AB99CD&rrcfp=ddbb2dc7&x-expires=2092027265&x-signature=p1dHSAK%2Fq%2BaBkt3Dvz7HfMEtwaw%3D",
+                targetAmount: 3000,
+                currentAmount: 0,
+                daysLeft: 5,
+                supporters: 0,
+                organizer: "趣玩众筹团队",
+                detailedDesc: "本项目旨在开发一款适合山区孩子的公益益智小游戏，通过游戏化的方式帮助孩子们学习知识，培养思维能力。游戏将包含数学、语文、科学等多个学科的知识内容，设计成有趣的闯关模式，让孩子们在玩游戏的同时能够学到知识。我们计划将这款游戏免费提供给山区学校使用，并提供相关的教学指导。",
+                expenses: "资金主要用于游戏程序开发（1800元）、游戏素材设计（800元）、测试调试费用（400元）",
+                socialLevel: "中"
+            },
+            {
+                id: 9,
+                title: "独立休闲游戏开发与上线计划",
+                shortDesc: "打造轻松有趣的休闲小游戏，带来优质娱乐体验，丰富闲暇时光",
+                category: "游戏",
+                projectType: "个体化项目",
+                image: "https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/ad17a57fd12e4cc8b49be78990989e1d.jpeg~tplv-a9rns2rl98-downsize_watermark_1_6_b.png?lk3s=8e244e95&rcl=20260420144045B4ED9C72C2B528AB99CD&rrcfp=ddbb2dc7&x-expires=2092027265&x-signature=p1dHSAK%2Fq%2BaBkt3Dvz7HfMEtwaw%3D",
+                targetAmount: 3000,
+                currentAmount: 0,
+                daysLeft: 5,
+                supporters: 0,
+                organizer: "趣玩众筹团队",
+                detailedDesc: "本项目旨在开发一款适合山区孩子的公益益智小游戏，通过游戏化的方式帮助孩子们学习知识，培养思维能力。游戏将包含数学、语文、科学等多个学科的知识内容，设计成有趣的闯关模式，让孩子们在玩游戏的同时能够学到知识。我们计划将这款游戏免费提供给山区学校使用，并提供相关的教学指导。",
+                expenses: "资金主要用于游戏程序开发（1800元）、游戏素材设计（800元）、测试调试费用（400元）",
+                socialLevel: "低"
+            },
+            {
+                id: 10,
+                title: "环保科技小工具，助力绿色低碳生活",
+                shortDesc: "研发便捷实用的科技小产品，优化日常生活体验，提升便捷度",
+                category: "科技",
+                projectType: "个体化项目",
+                image: "https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/e1b02943051a4eb7b7df5229dcc73271.jpeg~tplv-a9rns2rl98-downsize_watermark_1_6_b.png?lk3s=8e244e95&rcl=20260420145116D712F52CB38F20E4E317&rrcfp=ddbb2dc7&x-expires=2092027890&x-signature=2FwabuwW7cmPbURK8RGX9psL5%2Fc%3D",
+                targetAmount: 8500,
+                currentAmount: 0,
+                daysLeft: 5,
+                supporters: 0,
+                organizer: "智创众筹团队",
+                detailedDesc: "本项目旨在研发一款环保科技小工具，帮助用户在日常生活中实现节能减排，助力绿色低碳生活。这款工具将采用先进的传感器技术，能够实时监测家庭用电、用水情况，并通过智能算法提供节能建议。同时，它还具备远程控制功能，用户可以通过手机APP随时调整家电设备的运行状态，避免不必要的能源浪费。",
+                expenses: "资金主要用于产品原型制作（4000元）、核心零件采购（3000元）、研发测试费用（1500元）",
+                socialLevel: "高"
+            },
+            {
+                id: 11,
+                title: "实用科技产品，提升日常便捷度",
+                shortDesc: "研发便捷实用的科技小产品，优化日常生活体验，提升便捷度",
+                category: "科技",
+                projectType: "个体化项目",
+                image: "https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/e1b02943051a4eb7b7df5229dcc73271.jpeg~tplv-a9rns2rl98-downsize_watermark_1_6_b.png?lk3s=8e244e95&rcl=20260420145116D712F52CB38F20E4E317&rrcfp=ddbb2dc7&x-expires=2092027890&x-signature=2FwabuwW7cmPbURK8RGX9psL5%2Fc%3D",
+                targetAmount: 8500,
+                currentAmount: 0,
+                daysLeft: 5,
+                supporters: 0,
+                organizer: "智创众筹团队",
+                detailedDesc: "本项目旨在研发一款环保科技小工具，帮助用户在日常生活中实现节能减排，助力绿色低碳生活。这款工具将采用先进的传感器技术，能够实时监测家庭用电、用水情况，并通过智能算法提供节能建议。同时，它还具备远程控制功能，用户可以通过手机APP随时调整家电设备的运行状态，避免不必要的能源浪费。",
+                expenses: "资金主要用于产品原型制作（4000元）、核心零件采购（3000元）、研发测试费用（1500元）",
+                socialLevel: "中"
+            },
+            {
+                id: 12,
+                title: "个人科技产品研发与量产计划",
+                shortDesc: "研发便捷实用的科技小产品，优化日常生活体验，提升便捷度",
+                category: "科技",
+                projectType: "个体化项目",
+                image: "https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/e1b02943051a4eb7b7df5229dcc73271.jpeg~tplv-a9rns2rl98-downsize_watermark_1_6_b.png?lk3s=8e244e95&rcl=20260420145116D712F52CB38F20E4E317&rrcfp=ddbb2dc7&x-expires=2092027890&x-signature=2FwabuwW7cmPbURK8RGX9psL5%2Fc%3D",
+                targetAmount: 8500,
+                currentAmount: 0,
+                daysLeft: 5,
+                supporters: 0,
+                organizer: "智创众筹团队",
+                detailedDesc: "本项目旨在研发一款环保科技小工具，帮助用户在日常生活中实现节能减排，助力绿色低碳生活。这款工具将采用先进的传感器技术，能够实时监测家庭用电、用水情况，并通过智能算法提供节能建议。同时，它还具备远程控制功能，用户可以通过手机APP随时调整家电设备的运行状态，避免不必要的能源浪费。",
+                expenses: "资金主要用于产品原型制作（4000元）、核心零件采购（3000元）、研发测试费用（1500元）",
+                socialLevel: "低"
+            }
+        ];
+
+        // 当前选中的项目ID
+        let currentProjectId = null;
+
+        // DOM加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 项目卡片点击事件
+            const projectCards = document.querySelectorAll('.project-card');
+            projectCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const projectId = parseInt(this.dataset.id);
+                    showProjectDetail(projectId);
+                });
+            });
+
+            // 关闭项目详情模态框
+            document.getElementById('closeModal').addEventListener('click', function() {
+                document.getElementById('projectModal').classList.add('hidden');
+            });
+
+            // 关闭支持模态框
+            document.getElementById('closeSupportModal').addEventListener('click', function() {
+                document.getElementById('supportModal').classList.add('hidden');
+            });
+
+            // 关闭分享模态框
+            document.getElementById('closeShareModal').addEventListener('click', function() {
+                document.getElementById('shareModal').classList.add('hidden');
+            });
+
+            // 确认支持按钮点击事件
+            document.getElementById('confirmSupport').addEventListener('click', function() {
+                const amount = parseInt(document.getElementById('supportAmount').value);
+                if (amount && amount > 0) {
+                    supportProject(currentProjectId, amount);
+                } else {
+                    alert('请输入有效的支持金额');
+                }
+            });
+
+            // 复制链接按钮点击事件
+            document.getElementById('copyLink').addEventListener('click', function() {
+                const shareLink = document.getElementById('shareLink');
+                shareLink.select();
+                document.execCommand('copy');
+                alert('链接已复制到剪贴板');
+            });
+        });
+
+        // 显示项目详情
+        function showProjectDetail(projectId) {
+            currentProjectId = projectId;
+            const project = projects.find(p => p.id === projectId);
+            
+            if (project) {
+                const progressPercentage = Math.round((project.currentAmount / project.targetAmount) * 100);
+                
+                // 构建项目详情HTML
+                const detailHTML = `
+                    <div>
+                        <img src="${project.image}" alt="${project.title}" class="w-full h-64 object-cover rounded-lg mb-6">
+                        
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-${project.category === '舞蹈' ? 'blue' : project.category === '摄影' ? 'green' : project.category === '游戏' ? 'purple' : 'red'}-100 text-${project.category === '舞蹈' ? 'primary' : project.category === '摄影' ? 'green' : project.category === '游戏' ? 'purple' : 'red'}-600 text-xs px-2 py-1 rounded">${project.category}</span>
+                            <span class="bg-${project.projectType === '社会性项目' ? 'blue' : 'yellow'}-50 text-${project.projectType === '社会性项目' ? 'primary' : 'yellow'}-600 text-xs px-2 py-1 rounded">${project.projectType}</span>
+                        </div>
+                        
+                        <h2 class="text-2xl font-bold mb-2">${project.title}</h2>
+                        <p class="text-gray-600 mb-6">${project.shortDesc}</p>
+                        
+                        <!-- 进度条 -->
+                        <div class="mb-6">
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="font-medium text-primary">${progressPercentage}%</span>
+                                <span class="text-gray-500">¥${project.currentAmount} / ¥${project.targetAmount}</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-primary h-2 rounded-full" style="width: ${progressPercentage}%"></div>
+                            </div>
+                            <div class="flex justify-between text-sm text-gray-500 mt-1">
+                                <span><i class="fa fa-clock-o mr-1"></i>剩余${project.daysLeft}天</span>
+                                <span><i class="fa fa-users mr-1"></i>${project.supporters}人支持</span>
+                            </div>
+                        </div>
+                        
+                        <!-- 操作按钮 -->
+                        <div class="flex gap-4 mb-8">
+                            <button id="supportBtn" class="flex-1 py-3 bg-primary text-white rounded-lg hover:bg-blue-600 flex items-center justify-center">
+                                <i class="fa fa-heart mr-2"></i> 立即支持
+                            </button>
+                            <button id="shareBtn" class="flex-1 py-3 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 flex items-center justify-center">
+                                <i class="fa fa-share-alt mr-2"></i> 分享项目
+                            </button>
+                        </div>
+                        
+                        <!-- 项目详情 -->
+                        <div class="mb-8">
+                            <h3 class="text-xl font-bold mb-4">项目详情</h3>
+                            <p class="text-gray-700 mb-4">${project.detailedDesc}</p>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h4 class="font-bold mb-2">资金用途</h4>
+                                <p class="text-gray-600">${project.expenses}</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 回报档位 -->
+                        <div class="mb-8">
+                            <h3 class="text-xl font-bold mb-4">回报档位</h3>
+                            
+                            <!-- 档位1 -->
+                            <div class="border border-gray-200 rounded-lg p-4 mb-4 hover:border-primary cursor-pointer">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="font-bold">支持 ¥10</h4>
+                                    <span class="text-sm text-gray-500">已有 0 人支持</span>
+                                </div>
+                                <p class="text-gray-600 text-sm">感谢您的支持！我们将在项目成功后向您发送电子感谢信，并定期更新项目进展。</p>
+                            </div>
+                            
+                            <!-- 档位2 -->
+                            <div class="border border-gray-200 rounded-lg p-4 mb-4 hover:border-primary cursor-pointer">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="font-bold">支持 ¥50</h4>
+                                    <span class="text-sm text-gray-500">已有 0 人支持</span>
+                                </div>
+                                <p class="text-gray-600 text-sm">除了电子感谢信外，我们还将为您提供项目相关的数字周边产品，如高清照片集、项目纪录片等。</p>
+                            </div>
+                            
+                            <!-- 档位3 -->
+                            <div class="border border-gray-200 rounded-lg p-4 hover:border-primary cursor-pointer">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="font-bold">支持 ¥100</h4>
+                                    <span class="text-sm text-gray-500">已有 0 人支持</span>
+                                </div>
+                                <p class="text-gray-600 text-sm">除了上述回报外，我们还将为您提供项目实体周边产品，并邀请您参加项目成果展示活动（如适用）。</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 发起者信息 -->
+                        <div class="border-t border-gray-200 pt-6">
+                            <h3 class="text-xl font-bold mb-4">发起者信息</h3>
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-gray-300 rounded-full"></div>
+                                <div class="ml-4">
+                                    <p class="font-medium">${project.organizer}</p>
+                                    <p class="text-gray-500 text-sm">已发起 3 个项目</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // 更新项目详情内容
+                document.getElementById('projectDetailContent').innerHTML = detailHTML;
+                
+                // 显示项目详情模态框
+                document.getElementById('projectModal').classList.remove('hidden');
+                
+                // 绑定支持按钮点击事件
+                document.getElementById('supportBtn').addEventListener('click', function() {
+                    document.getElementById('projectModal').classList.add('hidden');
+                    document.getElementById('supportModal').classList.remove('hidden');
+                });
+                
+                // 绑定分享按钮点击事件
+                document.getElementById('shareBtn').addEventListener('click', function() {
+                    showShareModal(projectId);
+                });
+            }
+        }
+
+        // 支持项目
+        function supportProject(projectId, amount) {
+            const project = projects.find(p => p.id === projectId);
+            if (project) {
+                // 更新项目数据
+                project.currentAmount += amount;
+                project.supporters += 1;
+                
+                // 更新项目卡片上的进度条和金额
+                updateProjectCard(projectId);
+                
+                // 关闭支持模态框
+                document.getElementById('supportModal').classList.add('hidden');
+                
+                // 显示项目详情模态框，刷新项目详情
+                showProjectDetail(projectId);
+                
+                // 显示成功提示
+                alert(`感谢您支持${amount}元！`);
+            }
+        }
+
+        // 更新项目卡片
+        function updateProjectCard(projectId) {
+            const project = projects.find(p => p.id === projectId);
+            if (project) {
+                const progressPercentage = Math.round((project.currentAmount / project.targetAmount) * 100);
+                
+                // 找到对应的项目卡片
+                const projectCard = document.querySelector(`.project-card[data-id="${projectId}"]`);
+                if (projectCard) {
+                    // 更新进度条
+                    const progressBar = projectCard.querySelector('.progress-bar');
+                    const progressText = projectCard.querySelector('.text-primary');
+                    const amountText = projectCard.querySelector('.text-gray-500');
+                    const supportersText = projectCard.querySelectorAll('.text-gray-500')[1];
+                    
+                    if (progressBar && progressText && amountText && supportersText) {
+                        progressBar.style.width = `${progressPercentage}%`;
+                        progressText.textContent = `${progressPercentage}%`;
+                        amountText.textContent = `¥${project.currentAmount} / ¥${project.targetAmount}`;
+                        supportersText.innerHTML = `<i class="fa fa-users mr-1"></i>${project.supporters}人支持`;
+                    }
+                }
+            }
+        }
+
+        // 显示分享模态框
+        function showShareModal(projectId) {
+            const project = projects.find(p => p.id === projectId);
+            if (project) {
+                // 生成分享链接
+                const shareLink = `https://crowdfunding.example.com/project/${projectId}?title=${encodeURIComponent(project.title)}`;
+                
+                // 更新分享链接
+                document.getElementById('shareLink').value = shareLink;
+                
+                // 生成二维码
+                const qrcode = document.getElementById('qrcode');
+                qrcode.innerHTML = ''; // 清空之前的二维码
+                QRCode.toCanvas(qrcode, shareLink, {
+                    width: 192,
+                    margin: 1,
+                    color: {
+                        dark: '#3b82f6',
+                        light: '#ffffff'
+                    }
+                }, function(error) {
+                    if (error) console.error(error);
+                });
+                
+                // 显示分享模态框
+                document.getElementById('shareModal').classList.remove('hidden');
+            }
+        }
+    </script>
+
+    <!-- 分享项目模态框 -->
+<div id="shareModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+    <div class="bg-white rounded-xl w-full max-w-md p-6">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-xl font-bold">分享项目</h3>
+            <button id="closeShareModal" class="text-gray-500 hover:text-gray-700">
+                <i class="fa fa-times"></i>
+            </button>
+        </div>
+        
+        <!-- 二维码会自动生成在这里 -->
+        <div class="flex justify-center mb-4">
+            <div id="qrcode" class="w-48 h-48"></div>
+        </div>
+        
+        <p class="text-center text-gray-600 mb-4">扫描二维码或复制链接分享项目</p>
+
+        <!-- 复制链接按钮（我顺便帮你加上，更实用） -->
+        <button id="copyLink" class="w-full px-4 py-2 bg-primary text-white rounded-lg hover:opacity-90">
+            复制项目链接
+        </button>
+    </div>
+</div>
+
+<!-- 二维码库 + 自动生成逻辑（100%可用） -->
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+<script>
+// 打开分享弹窗时自动生成二维码
+document.querySelectorAll('.project-card').forEach(card => {
+  card.addEventListener('click', function () {
+    const url = window.location.href; // 当前页面链接作为分享地址
+
+    // 清空旧二维码
+    document.getElementById('qrcode').innerHTML = '';
+
+    // 生成新二维码
+    QRCode.toCanvas(document.getElementById('qrcode'), url, {
+      width: 160,
+      margin: 1
+    });
+
+    // 填入链接
+    document.getElementById('shareLink').value = url;
+  });
+});
+
+// 复制链接
+document.getElementById('copyLink').addEventListener('click', function () {
+  document.getElementById('shareLink').select();
+  document.execCommand('copy');
+  alert('链接已复制！');
+});
+
+// 关闭弹窗
+document.getElementById('closeShareModal').addEventListener('click', function () {
+  document.getElementById('shareModal').classList.add('hidden');
+});
+</script>
+
+</body>
+</html>
